@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  exemple-integration : projet de référence qui utilise platform-parent.
+
+  Deux rôles :
+    1. Montrer comment un projet s'intègre au parent (aucune version en dur).
+    2. Valider une nouvelle version du parent avant de la publier :
+         cd platform-parent-2.7 && mvn clean install
+         cd exemple-integration && mvn clean verify
+       Les tests vérifient la version de Spring Boot, la version Java du
+       bytecode, build-info, springdoc et la validation.
+
+  Passer au palier suivant : voir README.md, section "Migrer l'exemple".
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.monentreprise.platform</groupId>
+        <artifactId>platform-parent</artifactId>
+        <version>2.7.0</version>
+        <!-- Résolu depuis le dépôt local ou Nexus, pas depuis un dossier voisin -->
+        <relativePath/>
+    </parent>
+
+    <groupId>com.monentreprise</groupId>
+    <artifactId>exemple-integration</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>exemple-integration</name>
+
+    <!--
+      Ni <java.version>, ni source/target, ni version de Spring Boot, ni
+      version de lib : tout vient du parent. Ne pas surcharger ici une version
+      gérée (ex. <jackson-bom.version>), sinon la centralisation ne sert plus.
+    -->
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Versions gérées par platform-parent -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-ui</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Configuration reprise du pluginManagement du parent -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- MapStruct : version du processeur reprise de la propriété du parent.
+                 Si le projet utilise aussi Lombok ou spring-boot-configuration-processor,
+                 les ajouter ici : une fois annotationProcessorPaths défini,
+                 seuls les processeurs listés sont exécutés. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <!-- Transmet aux tests ce que le parent est censé imposer,
+                 pour que PlatformParentTest le vérifie -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <platform.parent.version>${project.parent.version}</platform.parent.version>
+                        <platform.java.release>${maven.compiler.release}</platform.java.release>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

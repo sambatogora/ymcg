@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================================
+  platform-parent 3.5.0 : Spring Boot 3.5.16 / Java 17
+  Palier 3 (cible). Spring Boot 3.5 est hors support OSS depuis le 30/06/2026 :
+  support commercial, ou prévoir platform-parent 4.x (Spring Boot 4.0 / 4.1).
+  ============================================================================
+
+  Convention : la version de platform-parent suit la génération Spring Boot.
+    platform-parent 2.7.x  ->  Spring Boot 2.7.18, Java 11, Spring Cloud 2021.0.9
+    platform-parent 3.0.x  ->  Spring Boot 3.0.13, Java 17, Spring Cloud 2022.0.5
+    platform-parent 3.5.x  ->  Spring Boot 3.5.16, Java 17, Spring Cloud 2025.0.3
+
+  Différences avec la ligne 3.0 : versions uniquement (Boot, Spring Cloud, springdoc).
+  Rappel des différences avec la ligne 2.7 :
+    - Java 17 minimum (exigé par Spring Boot 3)
+    - springdoc v2 : artifactId springdoc-openapi-starter-webmvc-ui
+    - enforcer : interdit les API javax.* qui n'existent plus en Boot 3
+
+  Construire / publier :  mvn clean install   |   mvn clean deploy
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Seul endroit où la version de Spring Boot est écrite -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.16</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.monentreprise.platform</groupId>
+    <artifactId>platform-parent</artifactId>
+    <version>3.5.0</version>
+    <packaging>pom</packaging>
+
+    <name>platform-parent (Spring Boot 3.5)</name>
+    <description>Parent POM commun des projets Spring Boot, ligne 3.5.x</description>
+
+    <properties>
+        <!-- ===== Java =====
+             Une seule valeur à changer : java.version (17 minimum en Boot 3 ; 21 possible).
+             source / target / release en découlent. -->
+        <java.version>17</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- ===== Alignées sur Spring Boot 3.5 ===== -->
+        <spring-cloud.version>2025.0.3</spring-cloud.version>
+
+        <!-- ===== Bibliothèques NON gérées par Spring Boot ===== -->
+        <springdoc.version>2.8.17</springdoc.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
+
+        <!-- ===== Plugins NON gérés par Spring Boot ===== -->
+        <jacoco.version>0.8.14</jacoco.version>
+
+        <!-- ===== Exigences de build ===== -->
+        <maven.min.version>3.6.3</maven.min.version>
+
+        <!-- ===== Bibliothèques internes (versions migrées en jakarta) ===== -->
+        <!-- <monentreprise-commons.version>2.0.0</monentreprise-commons.version> -->
+    </properties>
+
+    <!-- Versions fixées ici ; chaque projet déclare ses dépendances SANS <version> -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- OpenAPI / Swagger UI (Boot 3 : springdoc v2, nouvel artifactId) -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+
+            <!-- Bibliothèques internes
+            <dependency>
+                <groupId>com.monentreprise</groupId>
+                <artifactId>monentreprise-commons</artifactId>
+                <version>${monentreprise-commons.version}</version>
+            </dependency>
+            -->
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <!-- Prêt à l'emploi, actif seulement dans les projets qui déclarent le plugin -->
+        <pluginManagement>
+            <plugins>
+                <!-- Jar exécutable (déjà configuré par Spring Boot)
+                     + build-info, exposé par /actuator/info -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <executions>
+                        <execution>
+                            <id>build-info</id>
+                            <goals>
+                                <goal>build-info</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco.version}</version>
+                    <executions>
+                        <execution>
+                            <id>prepare-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>report</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <!-- Actif dans TOUS les projets enfants -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-platform-rules</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireMavenVersion>
+                                    <version>[${maven.min.version},)</version>
+                                </requireMavenVersion>
+                                <requireJavaVersion>
+                                    <version>[${java.version},)</version>
+                                </requireJavaVersion>
+                                <banDuplicatePomDependencyVersions/>
+                                <bannedDependencies>
+                                    <message>Dépendance interdite en Spring Boot 3 : migrer vers jakarta.* (ou monter la lib qui l'apporte, voir mvn dependency:tree).</message>
+                                    <excludes>
+                                        <exclude>log4j:log4j</exclude>
+                                        <!-- API javax.* remplacées par jakarta.* -->
+                                        <exclude>javax.servlet:javax.servlet-api</exclude>
+                                        <exclude>javax.validation:validation-api</exclude>
+                                        <exclude>javax.persistence:javax.persistence-api</exclude>
+                                    </excludes>
+                                </bannedDependencies>
+                                <!-- À activer une fois les projets nettoyés :
+                                <dependencyConvergence/>
+                                -->
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Profil temporaire de migration :
+               mvn spring-boot:run -Pmigration
+             liste au démarrage les propriétés renommées ou supprimées.
+             Jamais en production. -->
+        <profile>
+            <id>migration</id>
+            <dependencies>
+                <dependency>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-properties-migrator</artifactId>
+                    <scope>runtime</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
+
+    <!-- Les <id> doivent correspondre aux <server> de settings.xml -->
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id>
+            <url>https://nexus.monentreprise.com/repository/maven-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <url>https://nexus.monentreprise.com/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+</project>
