@@ -35,14 +35,52 @@
 
 ## 2. Notes
 
-### ⏱️ 00:00 — Titre de la section
+### Mise en place de Vault avec Docker
 
-- Point important
-- Autre point
+![Configuration de Vault avec Docker](images/img.png)
 
-<!-- Exemple de capture d'écran (mettre l'image dans le dossier images/) :
-![Description de la capture](images/capture-01.png)
--->
+- Configuration de Vault avec Docker.
+
+### Secrets et profils dans Vault
+
+![Ajout des profils et des propriétés dans Vault](images/img_1.png)
+
+- Ajout des profils et des propriétés dans Vault, pour qu'ils soient chargés au démarrage de l'application.
+
+![Nom de l'engine](images/img_2.png)
+
+- `code investigator` est le nom de notre engine.
+
+![Nom de l'application](images/img_3.png)
+
+- `demo app` est le nom de l'application.
+
+![Profils dans le nom de l'application](images/img_4.png)
+
+- Les profils font partie du nom de l'application.
+
+![](images/img_5.png)
+
+![Propriétés chargées depuis Vault](images/img_6.png)
+
+- Au démarrage, la configuration charge directement depuis Vault les propriétés stockées dans le secret.
+
+### Configuration de l'application Spring Boot
+
+![Configuration de Vault avec Docker](images/img_7.png)
+
+- Configuration de Vault avec Docker.
+
+![](images/img_8.png)
+
+![Dépendances à ajouter](images/img_9.png)
+
+- Les dépendances à ajouter.
+
+![Configuration de Vault dans les properties](images/img_10.png)
+
+- Configuration de Vault dans les properties, avec le nom de notre engine (`codeinvestigator`) et le nom de notre application.
+
 
 ## 3. Commandes utiles
 
