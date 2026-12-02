@@ -28,3 +28,19 @@ Plusieurs projets backend doivent lire leurs secrets dans Vault. Un starter comm
 - [ ] README relu par un autre dev
 
 **Dépend de :** [OPS] Provisionnement Vault (pour les tests sur un vrai environnement)
+
+
+
+
+Bonjour, je reviens vers toi sur le projet common pour Vault.
+
+Comme plusieurs applications différentes vont l'utiliser, je propose d'en faire un starter Spring Boot dédié plutôt qu'une lib common générique :
+
+• Chaque application ajoute une seule dépendance et Vault est configuré automatiquement, sans @Import ni copie de config. C'est la convention officielle Spring Boot pour les librairies partagées.
+• Une application qui n'est pas encore migrée n'embarque pas Vault : chaque projet migre à son rythme, sans risque pour les autres.
+• Le starter a son propre versioning : une évolution liée à Vault n'oblige pas toutes les applications à monter de version du common.
+• Si les applications n'ont pas toutes la même version de Spring Boot, on gère la compatibilité dans un seul module ciblé.
+
+Nom proposé : xxx-vault-spring-boot-starter.
+
+Si tu veux, on peut en parler 10 minutes.
