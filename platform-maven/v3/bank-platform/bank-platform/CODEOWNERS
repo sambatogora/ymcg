@@ -1,0 +1,4 @@
+# Toute modification de la plateforme est relue et validée par l'équipe socle.
+# À ADAPTER : nom du groupe ou des personnes (syntaxe GitLab / GitHub identique pour ce cas simple).
+*                                   @equipe-socle
+/bank-platform-parent/pom.xml       @equipe-socle @referent-securite

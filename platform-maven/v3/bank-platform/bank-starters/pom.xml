@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Dépôt "bank-starters" : starters internes, livrés par leurs propres tickets et avec leur propre cycle de release.
+        Ils héritent de la plateforme comme n'importe quelle application.
+        La plateforme gère leur version pour les applications via la propriété bank-starters.version.
+    -->
+    <parent>
+        <groupId>com.bank.platform</groupId>
+        <artifactId>bank-platform-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <artifactId>bank-starters</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Bank Starters :: Build</name>
+
+    <modules>
+        <module>bank-audit-spring-boot-starter</module>
+    </modules>
+
+    <!-- À ADAPTER : URL du dépôt Git des starters -->
+    <scm>
+        <connection>scm:git:https://git.example.bank/socle/bank-starters.git</connection>
+        <developerConnection>scm:git:https://git.example.bank/socle/bank-starters.git</developerConnection>
+        <url>https://git.example.bank/socle/bank-starters</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <build>
+        <plugins>
+            <!-- Les starters sont des librairies : SBOM de type "library" -->
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <configuration>
+                    <projectType>library</projectType>
+                </configuration>
+            </plugin>
+            <!-- Jar des sources publié avec chaque starter (navigation et débogage dans les IDE) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "Résolution Maven via Artifactory (À ADAPTER)",
+      "matchDatasources": ["maven"],
+      "registryUrls": ["https://artifactory.example.bank/artifactory/maven-virtual"]
+    },
+    {
+      "description": "Montée de la plateforme : merge request dédiée, jamais fusionnée automatiquement",
+      "matchPackageNames": ["com.bank.platform:bank-platform-parent"],
+      "groupName": "bank-platform",
+      "automerge": false,
+      "labels": ["socle", "securite"]
+    }
+  ]
+}
