@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Chaîne d'héritage : spring-boot-starter-parent -> bank-platform-parent -> virement-service -> modules -->
+    <parent>
+        <groupId>com.bank.platform</groupId>
+        <artifactId>bank-platform-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.bank.virement</groupId>
+    <artifactId>virement-service</artifactId>
+    <version>4.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>virement-service (migré, multi-module)</name>
+
+    <modules>
+        <module>virement-api</module>
+        <module>virement-domain</module>
+        <module>virement-app</module>
+    </modules>
+
+    <!-- Ne reste ici que ce qui est propre au projet : les versions de SES modules.
+         Plus de BOM Spring Boot à importer, plus de versions de plugins à recopier. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.bank.virement</groupId>
+                <artifactId>virement-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.bank.virement</groupId>
+                <artifactId>virement-domain</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

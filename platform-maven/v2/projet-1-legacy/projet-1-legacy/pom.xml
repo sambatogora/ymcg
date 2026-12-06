@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        POM D'AGRÉGATION DU LAB, PAS UN PARENT.
+        Dans la réalité, chaque application est un dépôt Git distinct avec son propre build.
+        Ce fichier sert uniquement à tout construire en une commande :  mvn clean verify
+        Aucune application n'hérite de ce POM.
+    -->
+    <groupId>com.bank.lab</groupId>
+    <artifactId>projet-1-legacy</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Lab 1 :: Legacy (Java 8 / Spring Boot 2.3.0)</name>
+
+    <modules>
+        <module>compte-service</module>   <!-- application mono-module -->
+        <module>virement-service</module> <!-- application multi-module (api / domain / app) -->
+        <module>releves-batch</module>    <!-- application multi-module (domain / batch-app) -->
+    </modules>
+</project>

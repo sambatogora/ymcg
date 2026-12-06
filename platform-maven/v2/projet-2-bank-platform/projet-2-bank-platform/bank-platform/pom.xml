@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Build de la plateforme (dépôt Git "bank-platform").
+        Ce POM ne fait qu'agréger les modules publiés ensemble, avec la même version :
+          - bank-platform-parent           : le POM parent hérité par toutes les applications
+          - bank-audit-spring-boot-starter : un starter interne, activable application par application
+
+        Publication locale :   mvn clean install
+        Publication Artifactory : mvn clean deploy   (voir docs/settings-artifactory.xml)
+    -->
+    <groupId>com.bank.platform</groupId>
+    <artifactId>bank-platform-build</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>Bank Platform :: Build</name>
+
+    <modules>
+        <module>bank-platform-parent</module>
+        <module>bank-audit-spring-boot-starter</module>
+    </modules>
+
+    <properties>
+        <!-- Seuls le parent et le starter sont publiés, pas ce POM d'agrégation -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+</project>

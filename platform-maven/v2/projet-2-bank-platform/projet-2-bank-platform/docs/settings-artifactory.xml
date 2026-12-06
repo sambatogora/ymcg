@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Exemple de ~/.m2/settings.xml pour travailler avec Artifactory.
+    À adapter : URL, noms des dépôts, et identifiants (jamais en clair : variables d'environnement ou
+    mots de passe chiffrés avec "mvn encrypt-password").
+
+    - Le miroir "*" fait passer TOUTES les résolutions par le dépôt virtuel Artifactory
+      (proxy de Maven Central + dépôts internes).
+    - Les <server> portent les identifiants des dépôts déclarés dans le distributionManagement
+      de bank-platform-parent (artifactory-releases / artifactory-snapshots).
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <servers>
+        <server>
+            <id>artifactory</id>
+            <username>${env.ARTIFACTORY_USER}</username>
+            <password>${env.ARTIFACTORY_TOKEN}</password>
+        </server>
+        <server>
+            <id>artifactory-releases</id>
+            <username>${env.ARTIFACTORY_USER}</username>
+            <password>${env.ARTIFACTORY_TOKEN}</password>
+        </server>
+        <server>
+            <id>artifactory-snapshots</id>
+            <username>${env.ARTIFACTORY_USER}</username>
+            <password>${env.ARTIFACTORY_TOKEN}</password>
+        </server>
+    </servers>
+
+    <mirrors>
+        <mirror>
+            <id>artifactory</id>
+            <mirrorOf>*</mirrorOf>
+            <name>Artifactory - dépôt virtuel Maven</name>
+            <url>https://artifactory.example.bank/artifactory/maven-virtual</url>
+        </mirror>
+    </mirrors>
+</settings>
